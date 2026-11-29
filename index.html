@@ -119,7 +119,8 @@ const DATA = window.GOODS_DATA || {generated_at:null, oshi:[], items:[]};
 let manual = LS.get('ogt_manual', []);
 let state  = LS.get('ogt_state', {});          // {id:{done:bool, hidden:bool}}
 let ui     = LS.get('ogt_ui', {kind:'all', onlyOshi:false, showEnded:false, showDone:false});
-const OSHI = DATA.oshi || [];
+let OSHI = LS.get('ogt_oshi', null) ?? (DATA.oshi || []);   // ページで変更した推し(未変更なら config.json)
+const saveOshi = () => { LS.set('ogt_oshi', OSHI); render(); };
 const DAY = 864e5, CLOSING = 3*DAY;
 
 const toDate = (s, endOfDay) => {
@@ -135,7 +136,7 @@ const left = ms => { const d=Math.floor(ms/DAY), h=Math.floor(ms%DAY/36e5), m=Ma
 function allItems(){
   return [...DATA.items, ...manual.map(m => ({...m, kind: m.kind, manual:true}))];
 }
-const liversOf = it => Array.isArray(it.livers) ? it.livers : String(it.livers||'').split(/[、,，\s]+/).filter(Boolean);
+const liversOf = it => Array.isArray(it.livers) ? it.livers : (it.manual && it.livers ? String(it.livers).split(/[、,，]+/).map(s=>s.trim()).filter(Boolean) : []);
 function oshiOf(it){
   const names = liversOf(it), text = it.title || '';
   return OSHI.filter(n => names.includes(n) || text.includes(n));
@@ -180,8 +181,13 @@ function render(){
   document.getElementById('summary').innerHTML =
     `<span>⏰ 締切間近 ${n('closing')}件</span><span>🛒 受付中 ${n('open')}件</span><span>📅 予定 ${n('upcoming')}件</span>`;
   document.getElementById('meta').textContent = DATA.generated_at ? `データ更新：${DATA.generated_at}(PR TIMES ANYCOLOR公式RSSより)` : 'データ未取得';
-  document.getElementById('oshi').innerHTML = OSHI.length
-    ? '推し：' + OSHI.map(o => `<span class="chip">${esc(o)}</span>`).join('') + '<span>(変更は config.json)</span>' : '推し未設定(config.json で設定)';
+  const allNames = [...new Set(DATA.items.flatMap(liversOf))].sort((a,b) => a.localeCompare(b,'ja'));
+  document.getElementById('oshi').innerHTML = '推し：'
+    + (OSHI.length ? OSHI.map((o,i) => `<span class="chip">${esc(o)} <button class="oshiDel" data-i="${i}" title="外す" style="border:0;background:none;color:inherit;cursor:pointer;padding:0 0 0 2px">×</button></span>`).join('') : '<span>未設定</span>')
+    + `<input id="oshiInput" list="oshiList" placeholder="ライバー名を追加" style="width:150px;padding:3px 8px;font-size:12px">`
+    + `<datalist id="oshiList">${allNames.map(n => `<option value="${esc(n)}">`).join('')}</datalist>`
+    + `<button id="oshiAdd" style="font-size:12px;padding:3px 10px">追加</button>`
+    + (LS.get('ogt_oshi', null) ? `<button id="oshiReset" style="font-size:12px;padding:3px 10px">初期値に戻す</button>` : '');
   document.getElementById('warn').innerHTML = window.GOODS_DATA ? '' :
     '<div class="warn">data.js が見つかりません。先に <b>run_fetch.bat</b>(または python fetch_goods.py)を実行してください。手入力分は今すぐ使えます。</div>';
 
@@ -287,7 +293,7 @@ $('dlg').addEventListener('close', () => {
 });
 $('exportBtn').onclick = () => {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({manual, state}, null, 1)], {type:'application/json'}));
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({manual, state, oshi: OSHI}, null, 1)], {type:'application/json'}));
   a.download = `oshi-goods-backup-${new Date().toISOString().slice(0,10)}.json`; a.click();
 };
 $('importFile').onchange = async e => {
@@ -295,9 +301,17 @@ $('importFile').onchange = async e => {
     const j = JSON.parse(await e.target.files[0].text());
     const ids = new Set(manual.map(m => m.id));
     manual = [...manual, ...(j.manual||[]).filter(m => !ids.has(m.id))]; state = {...state, ...(j.state||{})};
+    if(Array.isArray(j.oshi)){ OSHI = j.oshi; LS.set('ogt_oshi', OSHI); }
     LS.set('ogt_manual', manual); LS.set('ogt_state', state); render(); alert('復元しました');
   }catch{ alert('読み込めませんでした') }
 };
+document.getElementById('oshi').addEventListener('click', e => {
+  const t = e.target;
+  if(t.classList.contains('oshiDel')){ OSHI = OSHI.filter((_,i) => i !== +t.dataset.i); saveOshi(); }
+  else if(t.id === 'oshiAdd'){ const v = $('oshiInput').value.trim(); if(v && !OSHI.includes(v)){ OSHI = [...OSHI, v]; saveOshi(); } }
+  else if(t.id === 'oshiReset'){ localStorage.removeItem('ogt_oshi'); OSHI = DATA.oshi || []; render(); }
+});
+document.getElementById('oshi').addEventListener('keydown', e => { if(e.target.id === 'oshiInput' && e.key === 'Enter') $('oshiAdd').click(); });
 render();
 setInterval(render, 60000);
 </script>
