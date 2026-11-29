@@ -1,0 +1,39 @@
+name: fetch goods data
+
+on:
+  schedule:
+    - cron: "17 21 * * *"   # 毎日 6:17 (日本時間)
+  workflow_dispatch:
+    inputs:
+      refetch:
+        description: "保存済み記事も取り直す(ライバー名一覧を入れた直後などに)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Tokyo
+      HOLODEX_API_KEY: ${{ secrets.HOLODEX_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch
+        run: python fetch_goods.py ${{ inputs.refetch && '--refetch' || '' }}
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data.js data/
+          git diff --cached --quiet || git commit -m "update data $(date '+%Y-%m-%d %H:%M')"
+          git push
