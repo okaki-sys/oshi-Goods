@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推しグッズ・イベント トラッカー</title>
+<style>
+:root{--bg:#f6f4fb;--card:#fff;--ink:#2b2838;--sub:#77728a;--line:#e6e2f0;--accent:#7b5cff;
+--open:#18a058;--closing:#e5484d;--upcoming:#2f7de1;--ended:#a19cb0;--unknown:#b08a2e}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{background:linear-gradient(120deg,#7b5cff,#c56cf0);color:#fff;padding:16px 18px 14px}
+header h1{margin:0;font-size:18px;letter-spacing:.04em}
+header .meta{font-size:12px;opacity:.85;margin-top:4px}
+.summary{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.summary span{background:rgba(255,255,255,.2);border-radius:999px;padding:3px 10px;font-size:12px}
+main{max-width:860px;margin:0 auto;padding:14px}
+.toolbar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar input[type=search]{flex:1 1 180px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:6px 10px;cursor:pointer;font-size:13px;color:var(--sub)}
+.seg button.on{background:var(--accent);color:#fff}
+label.chk{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:4px;cursor:pointer}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.oshi{display:flex;gap:6px;flex-wrap:wrap;margin:10px 2px 0;font-size:12px;color:var(--sub);align-items:center}
+.chip{background:#efeaff;color:#5b3fd9;border-radius:999px;padding:2px 9px;font-size:12px}
+.list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--st);border-radius:12px;padding:12px 14px}
+.card.done{opacity:.55}
+.top{display:flex;gap:8px;align-items:flex-start}
+.badge{flex:none;background:var(--st);color:#fff;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;margin-top:2px}
+.kind{flex:none;border:1px solid var(--line);color:var(--sub);border-radius:6px;padding:1px 6px;font-size:11px;margin-top:2px}
+.title{font-weight:700;line-height:1.45;flex:1;word-break:break-all}
+.title a{color:inherit;text-decoration:none}.title a:hover{text-decoration:underline}
+.count{font-size:20px;font-weight:800;color:var(--st);margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.count small{font-size:12px;font-weight:600;color:var(--sub);margin-right:6px}
+.dates{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px;margin-top:4px}
+.dates dt{color:var(--sub)}.dates dd{margin:0}
+.livers{font-size:12px;color:var(--sub);margin-top:6px}
+details{margin-top:6px;font-size:12px;color:var(--sub)}
+details li{margin:2px 0}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.empty{text-align:center;color:var(--sub);padding:30px;background:var(--card);border-radius:12px;border:1px dashed var(--line)}
+dialog{border:0;border-radius:14px;padding:18px;width:min(460px,92vw);box-shadow:0 10px 40px rgba(0,0,0,.2)}
+dialog h2{margin:0 0 10px;font-size:16px}
+dialog label{display:block;font-size:12px;color:var(--sub);margin-top:8px}
+dialog input,dialog select,dialog textarea{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:14px;margin-top:3px;font-family:inherit}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dlg-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.warn{background:#fff6e5;border:1px solid #f2d79b;color:#7a5a00;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎀 推しグッズ・イベント トラッカー</h1>
+  <div class="meta" id="meta"></div>
+  <div class="summary" id="summary"></div>
+</header>
+<main>
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="タイトル・ライバー名で検索">
+    <div class="seg" id="kindSeg">
+      <button data-k="all" class="on">すべて</button><button data-k="受注">受注</button>
+      <button data-k="販売">販売</button><button data-k="イベント">イベント</button><button data-k="その他">その他</button><button data-k="手入力">手入力</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="onlyOshi">推しのみ</label>
+    <label class="chk"><input type="checkbox" id="showEnded">終了も表示</label>
+    <label class="chk"><input type="checkbox" id="showDone">購入済みも表示</label>
+    <button class="btn primary" id="addBtn">＋ 手入力で追加</button>
+    <button class="btn" id="exportBtn" title="手入力分と購入済みの記録を保存">バックアップ</button>
+    <label class="btn" title="バックアップを読み込む">復元<input type="file" id="importFile" accept=".json" hidden></label>
+  </div>
+  <div class="oshi" id="oshi"></div>
+  <div id="warn"></div>
+  <div class="list" id="list"></div>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="form">
+    <h2>手入力で追加</h2>
+    <label>タイトル<input name="title" required placeholder="例：〇〇 誕生日グッズ"></label>
+    <div class="row2">
+      <label>種別<select name="kind"><option>受注</option><option>販売</option><option>イベント</option><option>その他</option></select></label>
+      <label>ライバー<input name="livers" placeholder="例：石神のぞみ"></label>
+    </div>
+    <div class="row2">
+      <label>開始(販売・受付)<input type="datetime-local" name="start"></label>
+      <label>締切(終了)<input type="datetime-local" name="end"></label>
+    </div>
+    <label>イベント開催日<input type="datetime-local" name="event_start"></label>
+    <label>URL<input type="url" name="url" placeholder="https://"></label>
+    <label>メモ<textarea name="memo" rows="2"></textarea></label>
+    <div class="dlg-actions">
+      <button class="btn" value="cancel" formnovalidate>キャンセル</button>
+      <button class="btn primary" value="ok">追加</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="data.js" onerror="window.GOODS_DATA=null"></script>
+<script>
+const LS = {
+  get(k, d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch{ return d } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch{} }
+};
+const DATA = window.GOODS_DATA || {generated_at:null, oshi:[], items:[]};
+let manual = LS.get('ogt_manual', []);
+let state  = LS.get('ogt_state', {});          // {id:{done:bool, hidden:bool}}
+let ui     = LS.get('ogt_ui', {kind:'all', onlyOshi:false, showEnded:false, showDone:false});
+const OSHI = DATA.oshi || [];
+const DAY = 864e5, CLOSING = 3*DAY;
+
+const toDate = (s, endOfDay) => {
+  if(!s) return null;
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)) s += endOfDay ? 'T23:59' : 'T00:00';
+  const d = new Date(s); return isNaN(d) ? null : d;
+};
+const fmt = d => d ? `${d.getMonth()+1}/${d.getDate()}(${'日月火水木金土'[d.getDay()]}) ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}` : '';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const left = ms => { const d=Math.floor(ms/DAY), h=Math.floor(ms%DAY/36e5), m=Math.floor(ms%36e5/6e4);
+  return d ? `${d}日${h}時間` : h ? `${h}時間${m}分` : `${m}分`; };
+
+function allItems(){
+  return [...DATA.items, ...manual.map(m => ({...m, kind: m.kind, manual:true}))];
+}
+function oshiOf(it){
+  const text = [it.title, it.livers, ...(it.date_lines||[])].join(' ');
+  return [...new Set([...(it.oshi_hits||[]), ...OSHI.filter(n => text.includes(n))])];
+}
+// 状態と「次に来る時刻」を計算
+function status(it, now){
+  const s = toDate(it.start), e = toDate(it.end, true), es = toDate(it.event_start), ee = toDate(it.event_end, true);
+  if(it.kind === 'イベント' && es){
+    const end = ee || new Date(es.getTime() + (/(T)/.test(it.event_start) ? 6*36e5 : DAY));
+    if(e && now < e && (!s || now >= s)) return {st: e-now<CLOSING?'closing':'open', label:'申込締切まで', t:e};
+    if(s && now < s) return {st:'upcoming', label:'受付開始まで', t:s};
+    if(now < es) return {st:'upcoming', label:'開催まで', t:es};
+    if(now < end) return {st:'open', label:'開催中', t:null};
+    return {st:'ended', label:'終了', t:null};
+  }
+  if(s && now < s) return {st:'upcoming', label:'開始まで', t:s};
+  if(e){
+    if(now < e) return {st: e-now<CLOSING?'closing':'open', label:'締切まで', t:e};
+    return {st:'ended', label:'終了', t:null};
+  }
+  if(s) return now - s > 30*DAY ? {st:'ended', label:'販売開始から30日以上', t:null} : {st:'open', label:'販売中(締切情報なし)', t:null};
+  return {st:'unknown', label:'日付不明', t:null};
+}
+const ST = {closing:['締切間近','--closing'], open:['受付中','--open'], upcoming:['予定','--upcoming'], ended:['終了','--ended'], unknown:['不明','--unknown']};
+const ORDER = {closing:0, open:1, upcoming:2, unknown:3, ended:4};
+
+function render(){
+  const now = new Date(), q = document.getElementById('q').value.trim().toLowerCase();
+  const rows = allItems().map(it => ({it, s:status(it, now), oshi:oshiOf(it), stt:state[it.id]||{}}));
+  // サマリー
+  const live = rows.filter(r => !r.stt.done && !r.stt.hidden);
+  const n = st => live.filter(r => r.s.st === st && (!ui.onlyOshi || r.oshi.length)).length;
+  document.getElementById('summary').innerHTML =
+    `<span>⏰ 締切間近 ${n('closing')}件</span><span>🛒 受付中 ${n('open')}件</span><span>📅 予定 ${n('upcoming')}件</span>`;
+  document.getElementById('meta').textContent = DATA.generated_at ? `データ更新：${DATA.generated_at}(PR TIMES ANYCOLOR公式RSSより)` : 'データ未取得';
+  document.getElementById('oshi').innerHTML = OSHI.length
+    ? '推し：' + OSHI.map(o => `<span class="chip">${esc(o)}</span>`).join('') + '<span>(変更は config.json)</span>' : '推し未設定(config.json で設定)';
+  document.getElementById('warn').innerHTML = window.GOODS_DATA ? '' :
+    '<div class="warn">data.js が見つかりません。先に <b>run_fetch.bat</b>(または python fetch_goods.py)を実行してください。手入力分は今すぐ使えます。</div>';
+
+  const list = rows.filter(r => {
+    if(ui.kind === '手入力' ? !r.it.manual : ui.kind !== 'all' && r.it.kind !== ui.kind) return false;
+    if(ui.onlyOshi && !r.oshi.length) return false;
+    if(!ui.showEnded && r.s.st === 'ended') return false;
+    if(!ui.showDone && (r.stt.done || r.stt.hidden)) return false;
+    if(q && ![r.it.title, r.it.livers, r.it.memo].join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a,b) => ORDER[a.s.st]-ORDER[b.s.st] || (a.s.t?.getTime() ?? 9e15) - (b.s.t?.getTime() ?? 9e15)
+                   || String(b.it.published||'').localeCompare(String(a.it.published||'')));
+
+  document.getElementById('list').innerHTML = list.length ? list.map(card).join('') :
+    '<div class="empty">表示できる項目がありません。絞り込みを変えるか、手入力で追加してください。</div>';
+}
+
+function card({it, s, oshi, stt}){
+  const [bl, color] = ST[s.st];
+  const d = [];
+  if(it.start) d.push(['開始', fmt(toDate(it.start))]);
+  if(it.end) d.push(['締切', fmt(toDate(it.end, true))]);
+  if(it.event_start) d.push(['開催', fmt(toDate(it.event_start)) + (it.event_end ? ' 〜 ' + fmt(toDate(it.event_end, true)) : '')]);
+  if(it.ship) d.push(['発送', esc(it.ship)]);
+  if(it.memo) d.push(['メモ', esc(it.memo)]);
+  const count = s.t ? `<div class="count"><small>${s.label}</small>${left(s.t - new Date())}</div>`
+                    : `<div class="count" style="font-size:14px"><small>${s.label}</small></div>`;
+  const id = encodeURIComponent(it.id);
+  return `<div class="card ${stt.done?'done':''}" style="--st:var(${color})">
+    <div class="top"><span class="badge">${bl}</span><span class="kind">${esc(it.kind)}${it.manual?'・手入力':''}</span>
+      <div class="title">${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title)}</div></div>
+    ${count}
+    <dl class="dates">${d.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    ${oshi.length ? `<div class="oshi" style="margin:6px 0 0">${oshi.map(o => `<span class="chip">⭐ ${esc(o)}</span>`).join('')}</div>` : ''}
+    ${it.livers ? `<div class="livers">${esc(it.livers)}</div>` : ''}
+    ${it.date_lines?.length ? `<details><summary>記事内の日付情報</summary><ul>${it.date_lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}
+    <div class="actions">
+      ${it.store_url ? `<a class="btn primary" href="${esc(it.store_url)}" target="_blank" rel="noopener">🛒 販売ページ</a>` : ''}
+      ${(s.t || it.end || it.event_start) ? `<button class="btn" onclick="ics('${id}')">📅 カレンダー</button>` : ''}
+      <button class="btn" onclick="toggle('${id}','done')">${stt.done ? '↩ 購入済みを解除' : '✅ 購入済み'}</button>
+      <button class="btn" onclick="toggle('${id}','hidden')">${stt.hidden ? '↩ 再表示' : '🙈 興味なし'}</button>
+      ${it.manual ? `<button class="btn" onclick="delManual('${id}')">🗑 削除</button>` : ''}
+    </div></div>`;
+}
+
+function toggle(id, key){ id = decodeURIComponent(id); state[id] = {...state[id], [key]: !state[id]?.[key]}; LS.set('ogt_state', state); render(); }
+function delManual(id){ id = decodeURIComponent(id); if(!confirm('この手入力項目を削除しますか？')) return;
+  manual = manual.filter(m => m.id !== id); LS.set('ogt_manual', manual); render(); }
+
+// .ics(締切 or 開催 or 開始)を書き出し、前日にアラーム
+function ics(id){
+  id = decodeURIComponent(id);
+  const it = allItems().find(x => x.id === id); if(!it) return;
+  const ev = [];
+  const p = n => String(n).padStart(2,'0');
+  const f = d => `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;
+  const add = (label, d) => d && ev.push(`BEGIN:VEVENT\r\nUID:${Date.now()}-${ev.length}@oshi-goods\r\nDTSTAMP:${f(new Date())}\r\nDTSTART;TZID=Asia/Tokyo:${f(d)}\r\nDTEND;TZID=Asia/Tokyo:${f(new Date(d.getTime()+18e5))}\r\nSUMMARY:【${label}】${it.title.replace(/[\r\n,;]/g,' ')}\r\nDESCRIPTION:${(it.store_url||it.url||'')}\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:${label}\r\nEND:VALARM\r\nEND:VEVENT`);
+  add('締切', toDate(it.end, true)); add('開催', toDate(it.event_start));
+  if(!ev.length) add('開始', toDate(it.start));
+  const body = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//oshi-goods-tracker//JP\r\n${ev.join('\r\n')}\r\nEND:VCALENDAR\r\n`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([body], {type:'text/calendar'}));
+  a.download = 'oshi-goods.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// UI
+const $ = id => document.getElementById(id);
+$('onlyOshi').checked = ui.onlyOshi; $('showEnded').checked = ui.showEnded; $('showDone').checked = ui.showDone;
+document.querySelectorAll('#kindSeg button').forEach(b => {
+  b.classList.toggle('on', b.dataset.k === ui.kind);
+  b.onclick = () => { ui.kind = b.dataset.k; document.querySelectorAll('#kindSeg button').forEach(x => x.classList.toggle('on', x === b)); LS.set('ogt_ui', ui); render(); };
+});
+['onlyOshi','showEnded','showDone'].forEach(k => $(k).onchange = e => { ui[k] = e.target.checked; LS.set('ogt_ui', ui); render(); });
+$('q').oninput = render;
+$('addBtn').onclick = () => { $('form').reset(); $('dlg').showModal(); };
+$('dlg').addEventListener('close', () => {
+  if($('dlg').returnValue !== 'ok') return;
+  const f = Object.fromEntries(new FormData($('form')));
+  if(!f.title.trim()) return;
+  manual.push({...f, id: 'manual-' + Date.now(), published: new Date().toISOString().slice(0,10)});
+  LS.set('ogt_manual', manual); render();
+});
+$('exportBtn').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({manual, state}, null, 1)], {type:'application/json'}));
+  a.download = `oshi-goods-backup-${new Date().toISOString().slice(0,10)}.json`; a.click();
+};
+$('importFile').onchange = async e => {
+  try{
+    const j = JSON.parse(await e.target.files[0].text());
+    const ids = new Set(manual.map(m => m.id));
+    manual = [...manual, ...(j.manual||[]).filter(m => !ids.has(m.id))]; state = {...state, ...(j.state||{})};
+    LS.set('ogt_manual', manual); LS.set('ogt_state', state); render(); alert('復元しました');
+  }catch{ alert('読み込めませんでした') }
+};
+render();
+setInterval(render, 60000);
+</script>
+</body>
+</html>
