@@ -251,8 +251,16 @@ def extract(lines, links, base_year):
         label = label_of(line)
         dates = parse_dates(line, base_year)
 
-        if SHIP_RE.search(label) and not info["ship"]:
-            info["ship"] = re.split(r"[：:]", line, 1)[-1].strip()[:40]
+        if SHIP_RE.search(label) and re.search(r"まで[にの]?(ご)?(購入|注文)", line) and dates:
+            # 「事前お届け対象：○日までにご購入の方」は発送日ではなく購入期限
+            if not info["end"]:
+                info["end"] = dates[-1]
+            if not info["ship"]:
+                info["ship"] = "締切までの購入で事前お届け"
+        elif SHIP_RE.search(label) and not info["ship"]:
+            val = re.split(r"[：:]", line, 1)[-1].strip()[:40]
+            if dates or re.search(r"以降|上旬|中旬|下旬|順次", val):
+                info["ship"] = val
         elif EVENT_RE.search(label) and dates and not info["event_start"]:
             info["event_start"] = dates[0]
             info["event_end"] = dates[1] if len(dates) > 1 else None
@@ -271,6 +279,15 @@ def extract(lines, links, base_year):
                 info["store_url"] = m.group(0)
         if dates and len(info["date_lines"]) < 10 and len(line) <= 120 and line not in info["date_lines"]:
             info["date_lines"].append(line)
+
+    # ラベルなしの「日時 〜 日時」行(ボイス等の販売期間)を補完
+    if not info["start"] and not info["end"]:
+        for line in lines:
+            if len(line) <= 80 and re.match(r"^\s*(\d{4}年)?\d{1,2}月\d{1,2}日", line) and re.search(r"[〜~～]", line):
+                ds = parse_dates(line, base_year)
+                if len(ds) >= 2:
+                    info["start"], info["end"] = ds[0], ds[1]
+                    break
 
     if not info["store_url"]:
         info["store_url"] = next((l for l in links if "shop.nijisanji" in l), None)
