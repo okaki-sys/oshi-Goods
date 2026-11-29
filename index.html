@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>推しグッズ・イベント トラッカー</title>
 <style>
 :root{--bg:#f6f4fb;--card:#fff;--ink:#2b2838;--sub:#77728a;--line:#e6e2f0;--accent:#7b5cff;
@@ -18,12 +19,15 @@ main{max-width:860px;margin:0 auto;padding:14px}
 .toolbar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .toolbar input[type=search]{flex:1 1 180px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{border:0;background:#fff;padding:6px 10px;cursor:pointer;font-size:13px;color:var(--sub)}
+.seg button{border:0;background:#fff;padding:6px 10px;cursor:pointer;font-size:13px;color:var(--sub);white-space:nowrap}
+@media (max-width:600px){.seg{width:100%;overflow-x:auto}.seg button{flex:1 0 auto;padding:7px 8px}.filters input[type=date]{flex:1 1 120px}}
 .seg button.on{background:var(--accent);color:#fff}
 label.chk{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:4px;cursor:pointer}
 .btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:4px}
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;font-size:13px;color:var(--sub)}
+.filters input[type=date],.filters select{padding:5px 7px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-family:inherit}
 .oshi{display:flex;gap:6px;flex-wrap:wrap;margin:10px 2px 0;font-size:12px;color:var(--sub);align-items:center}
 .chip{background:#efeaff;color:#5b3fd9;border-radius:999px;padding:2px 9px;font-size:12px}
 .list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
@@ -68,6 +72,12 @@ dialog input,dialog select,dialog textarea{width:100%;padding:7px 9px;border:1px
     <label class="chk"><input type="checkbox" id="onlyOshi">推しのみ</label>
     <label class="chk"><input type="checkbox" id="showEnded">終了も表示</label>
     <label class="chk"><input type="checkbox" id="showDone">購入済みも表示</label>
+    <div class="filters">
+      <select id="liver"><option value="">ライバー：すべて</option></select>
+      <span>期間</span><input type="date" id="from"><span>〜</span><input type="date" id="to">
+      <button class="btn" data-preset="week">1週間</button><button class="btn" data-preset="month">今月</button>
+      <button class="btn" data-preset="next">来月</button><button class="btn" data-preset="clear">期間クリア</button>
+    </div>
     <button class="btn primary" id="addBtn">＋ 手入力で追加</button>
     <button class="btn" id="exportBtn" title="手入力分と購入済みの記録を保存">バックアップ</button>
     <label class="btn" title="バックアップを読み込む">復元<input type="file" id="importFile" accept=".json" hidden></label>
@@ -83,7 +93,7 @@ dialog input,dialog select,dialog textarea{width:100%;padding:7px 9px;border:1px
     <label>タイトル<input name="title" required placeholder="例：〇〇 誕生日グッズ"></label>
     <div class="row2">
       <label>種別<select name="kind"><option>受注</option><option>販売</option><option>イベント</option><option>その他</option></select></label>
-      <label>ライバー<input name="livers" placeholder="例：石神のぞみ"></label>
+      <label>ライバー(、区切り)<input name="livers" placeholder="例：石神のぞみ、倉持めると"></label>
     </div>
     <div class="row2">
       <label>開始(販売・受付)<input type="datetime-local" name="start"></label>
@@ -125,9 +135,19 @@ const left = ms => { const d=Math.floor(ms/DAY), h=Math.floor(ms%DAY/36e5), m=Ma
 function allItems(){
   return [...DATA.items, ...manual.map(m => ({...m, kind: m.kind, manual:true}))];
 }
+const liversOf = it => Array.isArray(it.livers) ? it.livers : String(it.livers||'').split(/[、,，\s]+/).filter(Boolean);
 function oshiOf(it){
-  const text = [it.title, it.livers, ...(it.date_lines||[])].join(' ');
-  return [...new Set([...(it.oshi_hits||[]), ...OSHI.filter(n => text.includes(n))])];
+  const names = liversOf(it), text = it.title || '';
+  return OSHI.filter(n => names.includes(n) || text.includes(n));
+}
+// 期間フィルタ：項目の日付範囲が指定期間と重なるか
+function inRange(it){
+  if(!ui.from && !ui.to) return true;
+  const ds = [toDate(it.start), toDate(it.end,true), toDate(it.event_start), toDate(it.event_end,true)].filter(Boolean);
+  if(!ds.length) return false;
+  const lo = new Date(Math.min(...ds)), hi = new Date(Math.max(...ds));
+  const f = ui.from ? new Date(ui.from+'T00:00') : null, t = ui.to ? new Date(ui.to+'T23:59') : null;
+  return (!f || hi >= f) && (!t || lo <= t);
 }
 // 状態と「次に来る時刻」を計算
 function status(it, now){
@@ -168,13 +188,24 @@ function render(){
   const list = rows.filter(r => {
     if(ui.kind === '手入力' ? !r.it.manual : ui.kind !== 'all' && r.it.kind !== ui.kind) return false;
     if(ui.onlyOshi && !r.oshi.length) return false;
+    if(ui.liver && !liversOf(r.it).includes(ui.liver) && !(r.it.title||'').includes(ui.liver)) return false;
+    if(!inRange(r.it)) return false;
     if(!ui.showEnded && r.s.st === 'ended') return false;
     if(!ui.showDone && (r.stt.done || r.stt.hidden)) return false;
-    if(q && ![r.it.title, r.it.livers, r.it.memo].join(' ').toLowerCase().includes(q)) return false;
+    if(q && ![r.it.title, liversOf(r.it).join(' '), r.it.memo].join(' ').toLowerCase().includes(q)) return false;
     return true;
   }).sort((a,b) => ORDER[a.s.st]-ORDER[b.s.st] || (a.s.t?.getTime() ?? 9e15) - (b.s.t?.getTime() ?? 9e15)
                    || String(b.it.published||'').localeCompare(String(a.it.published||'')));
 
+  // ライバー選択肢(推しを先頭に)
+  const sel = $('liver'), names = [...new Set(rows.flatMap(r => liversOf(r.it)))];
+  const opts = [...OSHI.filter(n => names.includes(n)), ...names.filter(n => !OSHI.includes(n)).sort((a,b) => a.localeCompare(b,'ja'))];
+  const key = opts.join('|');
+  if(sel.dataset.key !== key){
+    sel.innerHTML = '<option value="">ライバー：すべて</option>' + opts.map(n => `<option>${esc(n)}</option>`).join('');
+    sel.dataset.key = key;
+  }
+  sel.value = opts.includes(ui.liver) ? ui.liver : '';
   document.getElementById('list').innerHTML = list.length ? list.map(card).join('') :
     '<div class="empty">表示できる項目がありません。絞り込みを変えるか、手入力で追加してください。</div>';
 }
@@ -195,8 +226,7 @@ function card({it, s, oshi, stt}){
       <div class="title">${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title)}</div></div>
     ${count}
     <dl class="dates">${d.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
-    ${oshi.length ? `<div class="oshi" style="margin:6px 0 0">${oshi.map(o => `<span class="chip">⭐ ${esc(o)}</span>`).join('')}</div>` : ''}
-    ${it.livers ? `<div class="livers">${esc(it.livers)}</div>` : ''}
+    ${liversOf(it).length ? `<div class="oshi" style="margin:6px 0 0">${liversOf(it).slice(0,12).map(n => `<span class="chip" style="${oshi.includes(n)?'':'background:#f1f0f5;color:#5f5a70'}">${oshi.includes(n)?'⭐ ':''}${esc(n)}</span>`).join('')}${liversOf(it).length>12?`<span>ほか${liversOf(it).length-12}人</span>`:''}</div>` : ''}
     ${it.date_lines?.length ? `<details><summary>記事内の日付情報</summary><ul>${it.date_lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}
     <div class="actions">
       ${it.store_url ? `<a class="btn primary" href="${esc(it.store_url)}" target="_blank" rel="noopener">🛒 販売ページ</a>` : ''}
@@ -236,6 +266,17 @@ document.querySelectorAll('#kindSeg button').forEach(b => {
 });
 ['onlyOshi','showEnded','showDone'].forEach(k => $(k).onchange = e => { ui[k] = e.target.checked; LS.set('ogt_ui', ui); render(); });
 $('q').oninput = render;
+$('liver').onchange = e => { ui.liver = e.target.value; LS.set('ogt_ui', ui); render(); };
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+['from','to'].forEach(k => { $(k).value = ui[k] || ''; $(k).onchange = e => { ui[k] = e.target.value; LS.set('ogt_ui', ui); render(); }; });
+document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => {
+  const n = new Date(), p = b.dataset.preset;
+  if(p === 'week'){ ui.from = ymd(n); ui.to = ymd(new Date(n.getTime() + 6*DAY)); }
+  else if(p === 'month'){ ui.from = ymd(new Date(n.getFullYear(), n.getMonth(), 1)); ui.to = ymd(new Date(n.getFullYear(), n.getMonth()+1, 0)); }
+  else if(p === 'next'){ ui.from = ymd(new Date(n.getFullYear(), n.getMonth()+1, 1)); ui.to = ymd(new Date(n.getFullYear(), n.getMonth()+2, 0)); }
+  else { ui.from = ui.to = ''; }
+  $('from').value = ui.from; $('to').value = ui.to; LS.set('ogt_ui', ui); render();
+});
 $('addBtn').onclick = () => { $('form').reset(); $('dlg').showModal(); };
 $('dlg').addEventListener('close', () => {
   if($('dlg').returnValue !== 'ok') return;
