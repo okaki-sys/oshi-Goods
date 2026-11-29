@@ -74,7 +74,7 @@ dialog input,dialog select,dialog textarea{width:100%;padding:7px 9px;border:1px
     <label class="chk"><input type="checkbox" id="showDone">購入済みも表示</label>
     <div class="filters">
       <select id="liver"><option value="">ライバー：すべて</option></select>
-      <span>期間</span><input type="date" id="from"><span>〜</span><input type="date" id="to">
+      <span>期間</span><select id="rangeBy" style="font-size:13px"><option value="any">開始・締切・開催のどれか</option><option value="end">締切</option><option value="start">開始</option><option value="event">開催</option></select><input type="date" id="from"><span>〜</span><input type="date" id="to">
       <button class="btn" data-preset="week">1週間</button><button class="btn" data-preset="month">今月</button>
       <button class="btn" data-preset="next">来月</button><button class="btn" data-preset="clear">期間クリア</button>
     </div>
@@ -144,11 +144,11 @@ function oshiOf(it){
 // 期間フィルタ：項目の日付範囲が指定期間と重なるか
 function inRange(it){
   if(!ui.from && !ui.to) return true;
-  const ds = [toDate(it.start), toDate(it.end,true), toDate(it.event_start), toDate(it.event_end,true)].filter(Boolean);
-  if(!ds.length) return false;
-  const lo = new Date(Math.min(...ds)), hi = new Date(Math.max(...ds));
-  const f = ui.from ? new Date(ui.from+'T00:00') : null, t = ui.to ? new Date(ui.to+'T23:59') : null;
-  return (!f || hi >= f) && (!t || lo <= t);
+  const by = ui.rangeBy || 'any';
+  const pick = {start:[toDate(it.start)], end:[toDate(it.end,true)], event:[toDate(it.event_start), toDate(it.event_end,true)]};
+  const ds = (by === 'any' ? [...pick.start, ...pick.end, ...pick.event] : pick[by]).filter(Boolean);
+  const f = ui.from ? new Date(ui.from+'T00:00') : null, t = ui.to ? new Date(ui.to+'T23:59:59') : null;
+  return ds.some(d => (!f || d >= f) && (!t || d <= t));   // 選んだ日付のどれかが期間内
 }
 // 状態と「次に来る時刻」を計算
 function status(it, now){
@@ -272,6 +272,8 @@ document.querySelectorAll('#kindSeg button').forEach(b => {
 });
 ['onlyOshi','showEnded','showDone'].forEach(k => $(k).onchange = e => { ui[k] = e.target.checked; LS.set('ogt_ui', ui); render(); });
 $('q').oninput = render;
+$('rangeBy').value = ui.rangeBy || 'any';
+$('rangeBy').onchange = e => { ui.rangeBy = e.target.value; LS.set('ogt_ui', ui); render(); };
 $('liver').onchange = e => { ui.liver = e.target.value; LS.set('ogt_ui', ui); render(); };
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 ['from','to'].forEach(k => { $(k).value = ui[k] || ''; $(k).onchange = e => { ui[k] = e.target.value; LS.set('ogt_ui', ui); render(); }; });
