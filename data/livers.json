@@ -1,0 +1,2295 @@
+{
+ "updated": "2026-11-29",
+ "livers": [
+  {
+   "name": "本間ひまわり - Himawari Honma",
+   "aliases": [
+    "本間ひまわり - Himawari Honma",
+    "Honma Himawari"
+   ]
+  },
+  {
+   "name": "Vihaan",
+   "aliases": [
+    "Vihaan"
+   ]
+  },
+  {
+   "name": "すぷれあ",
+   "aliases": [
+    "すぷれあ",
+    "Splare"
+   ]
+  },
+  {
+   "name": "Cellmates",
+   "aliases": [
+    "Cellmates"
+   ]
+  },
+  {
+   "name": "宫园凛",
+   "aliases": [
+    "宫园凛",
+    "Miyazono Rin"
+   ]
+  },
+  {
+   "name": "愛園 愛美",
+   "aliases": [
+    "愛園 愛美",
+    "Aizono Manami"
+   ]
+  },
+  {
+   "name": "早乙女 ベリー",
+   "aliases": [
+    "早乙女 ベリー",
+    "Saotome Berry"
+   ]
+  },
+  {
+   "name": "グウェル・オス・ガール",
+   "aliases": [
+    "グウェル・オス・ガール",
+    "Gwelu Os Gar"
+   ]
+  },
+  {
+   "name": "赤城ウェン",
+   "aliases": [
+    "赤城ウェン",
+    "Akagi Wen"
+   ]
+  },
+  {
+   "name": "シスター・クレア -SisterClaire",
+   "aliases": [
+    "シスター・クレア -SisterClaire",
+    "Sister Claire"
+   ]
+  },
+  {
+   "name": "눈보라",
+   "aliases": [
+    "눈보라",
+    "Bora Nun",
+    "Nun Bora"
+   ]
+  },
+  {
+   "name": "沙夜Saya-VirtuaReal",
+   "aliases": [
+    "沙夜Saya-VirtuaReal",
+    "Saya"
+   ]
+  },
+  {
+   "name": "早瀬 走",
+   "aliases": [
+    "早瀬 走",
+    "Hayase Sou"
+   ]
+  },
+  {
+   "name": "卯月コウ",
+   "aliases": [
+    "卯月コウ",
+    "Uzuki Kou"
+   ]
+  },
+  {
+   "name": "Millie Parfait",
+   "aliases": [
+    "Millie Parfait"
+   ]
+  },
+  {
+   "name": "Yuhi Riri",
+   "aliases": [
+    "Yuhi Riri",
+    "Yuuhi Riri"
+   ]
+  },
+  {
+   "name": "VTA",
+   "aliases": [
+    "VTA",
+    "Virtual Talent Academy"
+   ]
+  },
+  {
+   "name": "渡会雲雀",
+   "aliases": [
+    "渡会雲雀",
+    "Watarai Hibari"
+   ]
+  },
+  {
+   "name": "Rei7",
+   "aliases": [
+    "Rei7",
+    "Reina"
+   ]
+  },
+  {
+   "name": "椎名唯華",
+   "aliases": [
+    "椎名唯華",
+    "Shiina Yuika"
+   ]
+  },
+  {
+   "name": "Rosemi Lovelock",
+   "aliases": [
+    "Rosemi Lovelock"
+   ]
+  },
+  {
+   "name": "Ike Eveland",
+   "aliases": [
+    "Ike Eveland"
+   ]
+  },
+  {
+   "name": "ドーラ",
+   "aliases": [
+    "ドーラ",
+    "Dola"
+   ]
+  },
+  {
+   "name": "セラフ・ダズルガーデン",
+   "aliases": [
+    "セラフ・ダズルガーデン",
+    "Seraph Dazzlegarden"
+   ]
+  },
+  {
+   "name": "ナギ",
+   "aliases": [
+    "ナギ",
+    "Nagi",
+    "So Nagi"
+   ]
+  },
+  {
+   "name": "Siska Leontyne",
+   "aliases": [
+    "Siska Leontyne"
+   ]
+  },
+  {
+   "name": "千凛あゆむ",
+   "aliases": [
+    "千凛あゆむ",
+    "Senri Ayumu"
+   ]
+  },
+  {
+   "name": "Reza Avanluna",
+   "aliases": [
+    "Reza Avanluna"
+   ]
+  },
+  {
+   "name": "小可Kero",
+   "aliases": [
+    "小可Kero",
+    "Kero"
+   ]
+  },
+  {
+   "name": "金魚坂めいろ",
+   "aliases": [
+    "金魚坂めいろ",
+    "Kingyozaka Meiro"
+   ]
+  },
+  {
+   "name": "Shizuka Rin",
+   "aliases": [
+    "Shizuka Rin"
+   ]
+  },
+  {
+   "name": "Noor",
+   "aliases": [
+    "Noor"
+   ]
+  },
+  {
+   "name": "レオス・ヴィンセント",
+   "aliases": [
+    "レオス・ヴィンセント",
+    "Leos.Vincent",
+    "Leos Vincent"
+   ]
+  },
+  {
+   "name": "安土桃",
+   "aliases": [
+    "安土桃",
+    "Azuchi Momo"
+   ]
+  },
+  {
+   "name": "小柳ロウ",
+   "aliases": [
+    "小柳ロウ",
+    "Koyanagi Rou"
+   ]
+  },
+  {
+   "name": "백연",
+   "aliases": [
+    "백연",
+    "Hakuren"
+   ]
+  },
+  {
+   "name": "不破 湊",
+   "aliases": [
+    "不破 湊",
+    "Fuwa Minato"
+   ]
+  },
+  {
+   "name": "Luca Kaneshiro",
+   "aliases": [
+    "Luca Kaneshiro"
+   ]
+  },
+  {
+   "name": "明楽 レイ",
+   "aliases": [
+    "明楽 レイ",
+    "아키라 레이",
+    "Ray Akira",
+    "Akira Ray"
+   ]
+  },
+  {
+   "name": "栞葉るり",
+   "aliases": [
+    "栞葉るり",
+    "Shioriha Ruri"
+   ]
+  },
+  {
+   "name": "空星きらめ",
+   "aliases": [
+    "空星きらめ",
+    "Sorahoshi Kirame"
+   ]
+  },
+  {
+   "name": "健屋花那",
+   "aliases": [
+    "健屋花那",
+    "KanaSukoya",
+    "Sukoya Kana"
+   ]
+  },
+  {
+   "name": "アクシア・クローネ",
+   "aliases": [
+    "アクシア・クローネ",
+    "Axia Krone"
+   ]
+  },
+  {
+   "name": "魁星",
+   "aliases": [
+    "魁星",
+    "Kaisei"
+   ]
+  },
+  {
+   "name": "Rai Galilei",
+   "aliases": [
+    "Rai Galilei"
+   ]
+  },
+  {
+   "name": "勺Shaun",
+   "aliases": [
+    "勺Shaun",
+    "Shaun"
+   ]
+  },
+  {
+   "name": "魔界ノりりむ",
+   "aliases": [
+    "魔界ノりりむ",
+    "Makaino Ririmu"
+   ]
+  },
+  {
+   "name": "塚原大地",
+   "aliases": [
+    "塚原大地",
+    "Tsukahara Daichi"
+   ]
+  },
+  {
+   "name": "고야미",
+   "aliases": [
+    "고야미",
+    "Ko Yami"
+   ]
+  },
+  {
+   "name": "星川サラ",
+   "aliases": [
+    "星川サラ",
+    "Sara Hoshikawa",
+    "Hoshikawa Sara"
+   ]
+  },
+  {
+   "name": "ぽめろ・ぱんち",
+   "aliases": [
+    "ぽめろ・ぱんち",
+    "Pomelo Punch"
+   ]
+  },
+  {
+   "name": "鈴原るる",
+   "aliases": [
+    "鈴原るる",
+    "Suzuhara Lulu"
+   ]
+  },
+  {
+   "name": "ZEA Cornelia",
+   "aliases": [
+    "ZEA Cornelia"
+   ]
+  },
+  {
+   "name": "猫屋敷美紅",
+   "aliases": [
+    "猫屋敷美紅",
+    "Nekoyashiki Miku"
+   ]
+  },
+  {
+   "name": "Aadya",
+   "aliases": [
+    "Aadya"
+   ]
+  },
+  {
+   "name": "鈴木勝の旧",
+   "aliases": [
+    "鈴木勝の旧",
+    "Suzuki Masaru (Old)"
+   ]
+  },
+  {
+   "name": "Mika Melatika",
+   "aliases": [
+    "Mika Melatika"
+   ]
+  },
+  {
+   "name": "宇佐美リト",
+   "aliases": [
+    "宇佐美リト",
+    "Usami Rito"
+   ]
+  },
+  {
+   "name": "白砂あやね",
+   "aliases": [
+    "白砂あやね",
+    "Shirasa Ayane"
+   ]
+  },
+  {
+   "name": "天ヶ瀬 むゆ",
+   "aliases": [
+    "天ヶ瀬 むゆ",
+    "Amagase Muyu"
+   ]
+  },
+  {
+   "name": "黛 灰",
+   "aliases": [
+    "黛 灰",
+    "Kai Mayuzumi",
+    "Mayuzumi Kai"
+   ]
+  },
+  {
+   "name": "ルイス・キャミー",
+   "aliases": [
+    "ルイス・キャミー",
+    "Luis Cammy"
+   ]
+  },
+  {
+   "name": "ベルモンド・バンデラス",
+   "aliases": [
+    "ベルモンド・バンデラス",
+    "Belmond Banderas"
+   ]
+  },
+  {
+   "name": "赤羽葉子",
+   "aliases": [
+    "赤羽葉子",
+    "Akabane Youko"
+   ]
+  },
+  {
+   "name": "文野環",
+   "aliases": [
+    "文野環",
+    "ふみのたまき",
+    "Fumino Tamaki"
+   ]
+  },
+  {
+   "name": "夜牛詩乃",
+   "aliases": [
+    "夜牛詩乃",
+    "Yagyu Shino"
+   ]
+  },
+  {
+   "name": "ID",
+   "aliases": [
+    "ID"
+   ]
+  },
+  {
+   "name": "Reimu Endou",
+   "aliases": [
+    "Reimu Endou"
+   ]
+  },
+  {
+   "name": "風楽奏斗",
+   "aliases": [
+    "風楽奏斗",
+    "Fura Kanato"
+   ]
+  },
+  {
+   "name": "四季凪アキラ",
+   "aliases": [
+    "四季凪アキラ",
+    "Shikinagi Akira"
+   ]
+  },
+  {
+   "name": "ヤン・ナリ",
+   "aliases": [
+    "ヤン・ナリ",
+    "Yang Nari"
+   ]
+  },
+  {
+   "name": "이온",
+   "aliases": [
+    "이온",
+    "Lee On"
+   ]
+  },
+  {
+   "name": "Vox Akuma",
+   "aliases": [
+    "Vox Akuma"
+   ]
+  },
+  {
+   "name": "イ・ロハ",
+   "aliases": [
+    "イ・ロハ",
+    "LeeRoha",
+    "Lee Roha"
+   ]
+  },
+  {
+   "name": "花籠つばさ",
+   "aliases": [
+    "花籠つばさ",
+    "Hanakago Tsubasa"
+   ]
+  },
+  {
+   "name": "Seible",
+   "aliases": [
+    "Seible"
+   ]
+  },
+  {
+   "name": "夢月ロア🌖Yuzuki Roa",
+   "aliases": [
+    "夢月ロア🌖Yuzuki Roa",
+    "Yuzuki Roa"
+   ]
+  },
+  {
+   "name": "北見遊征",
+   "aliases": [
+    "北見遊征",
+    "Kitami Yusei"
+   ]
+  },
+  {
+   "name": "一橋綾人",
+   "aliases": [
+    "一橋綾人",
+    "Hitotsubashi Ayato"
+   ]
+  },
+  {
+   "name": "皇れお",
+   "aliases": [
+    "皇れお",
+    "Sumeragi Reo"
+   ]
+  },
+  {
+   "name": "JuvveL",
+   "aliases": [
+    "JuvveL"
+   ]
+  },
+  {
+   "name": "Claude Clawmark",
+   "aliases": [
+    "Claude Clawmark"
+   ]
+  },
+  {
+   "name": "月ノ美兎",
+   "aliases": [
+    "月ノ美兎",
+    "Tsukino Mito"
+   ]
+  },
+  {
+   "name": "アルス・アルマル -ars almal",
+   "aliases": [
+    "アルス・アルマル -ars almal",
+    "Ars Almal"
+   ]
+  },
+  {
+   "name": "先斗寧",
+   "aliases": [
+    "先斗寧",
+    "Ponto Nei"
+   ]
+  },
+  {
+   "name": "東堂コハク",
+   "aliases": [
+    "東堂コハク",
+    "Todo Kohaku"
+   ]
+  },
+  {
+   "name": "Kaelix Debonair",
+   "aliases": [
+    "Kaelix Debonair"
+   ]
+  },
+  {
+   "name": "セフィナ",
+   "aliases": [
+    "セフィナ",
+    "Seffyna"
+   ]
+  },
+  {
+   "name": "阿萨Aza",
+   "aliases": [
+    "阿萨Aza",
+    "Aza"
+   ]
+  },
+  {
+   "name": "渋谷ハジメのはじめ支部",
+   "aliases": [
+    "渋谷ハジメのはじめ支部",
+    "Shibuya Hajime"
+   ]
+  },
+  {
+   "name": "朝日南アカネ",
+   "aliases": [
+    "朝日南アカネ",
+    "Asahina Akane"
+   ]
+  },
+  {
+   "name": "七海Nana7mi",
+   "aliases": [
+    "七海Nana7mi",
+    "Nana7mi"
+   ]
+  },
+  {
+   "name": "魔使マオ -matsukai mao",
+   "aliases": [
+    "魔使マオ -matsukai mao",
+    "Matsukai Mao"
+   ]
+  },
+  {
+   "name": "郡道美玲の教室",
+   "aliases": [
+    "郡道美玲の教室",
+    "Gundo Mirei"
+   ]
+  },
+  {
+   "name": "鳴門こがね",
+   "aliases": [
+    "鳴門こがね",
+    "Naruto Kogane"
+   ]
+  },
+  {
+   "name": "八朔ゆず",
+   "aliases": [
+    "八朔ゆず",
+    "Hassaku Yuzu"
+   ]
+  },
+  {
+   "name": "成瀬鳴のサッカーch",
+   "aliases": [
+    "成瀬鳴のサッカーch",
+    "Naruse Naru's Soccer"
+   ]
+  },
+  {
+   "name": "Scarle Yonaguni",
+   "aliases": [
+    "Scarle Yonaguni"
+   ]
+  },
+  {
+   "name": "男虎",
+   "aliases": [
+    "男虎",
+    "Ono Tora",
+    "Onotora"
+   ]
+  },
+  {
+   "name": "葉山舞鈴",
+   "aliases": [
+    "葉山舞鈴",
+    "Ohayama Ch.",
+    "Hayama Marin"
+   ]
+  },
+  {
+   "name": "Rosemi Lovelock Twitch VODs",
+   "aliases": [
+    "Rosemi Lovelock Twitch VODs"
+   ]
+  },
+  {
+   "name": "ましろ",
+   "aliases": [
+    "ましろ",
+    "Mashiro",
+    "Mashiro (Old)"
+   ]
+  },
+  {
+   "name": "雪汝*setsuna channel",
+   "aliases": [
+    "雪汝*setsuna channel",
+    "Setsuna"
+   ]
+  },
+  {
+   "name": "桜凛月",
+   "aliases": [
+    "桜凛月",
+    "Sakura Ritsuki"
+   ]
+  },
+  {
+   "name": "ミラン・ケストレル",
+   "aliases": [
+    "ミラン・ケストレル",
+    "Milan Kestrel"
+   ]
+  },
+  {
+   "name": "Shu Yamino",
+   "aliases": [
+    "Shu Yamino"
+   ]
+  },
+  {
+   "name": "小野町 春香",
+   "aliases": [
+    "小野町 春香",
+    "Onomachi Haruka"
+   ]
+  },
+  {
+   "name": "Petra Gurin",
+   "aliases": [
+    "Petra Gurin"
+   ]
+  },
+  {
+   "name": "家長むぎ",
+   "aliases": [
+    "家長むぎ",
+    "Ienaga Mugi"
+   ]
+  },
+  {
+   "name": "さくゆい",
+   "aliases": [
+    "sakuyui ch",
+    "さくゆい",
+    "SakaYui"
+   ]
+  },
+  {
+   "name": "小々波いるか",
+   "aliases": [
+    "小々波いるか",
+    "Kokonami Iruka"
+   ]
+  },
+  {
+   "name": "Kotoka Torahime",
+   "aliases": [
+    "Kotoka Torahime"
+   ]
+  },
+  {
+   "name": "Fulgur Ovid",
+   "aliases": [
+    "Fulgur Ovid"
+   ]
+  },
+  {
+   "name": "壱百満天原サロメ",
+   "aliases": [
+    "壱百満天原サロメ",
+    "Hyakumantenbara Salome"
+   ]
+  },
+  {
+   "name": "水面まどか",
+   "aliases": [
+    "水面まどか",
+    "Minamo Madoka"
+   ]
+  },
+  {
+   "name": "ローレン・イロアス",
+   "aliases": [
+    "ローレン・イロアス",
+    "Lauren Iroas"
+   ]
+  },
+  {
+   "name": "弦月 藤士郎",
+   "aliases": [
+    "弦月 藤士郎",
+    "Genzuki Tojiro"
+   ]
+  },
+  {
+   "name": "葉加瀬 冬雪",
+   "aliases": [
+    "葉加瀬 冬雪",
+    "Hakase Fuyuki"
+   ]
+  },
+  {
+   "name": "星導ショウ",
+   "aliases": [
+    "星導ショウ",
+    "Hoshirube Sho"
+   ]
+  },
+  {
+   "name": "星弥Hoshimi-VirtuaReal",
+   "aliases": [
+    "星弥Hoshimi-VirtuaReal",
+    "Hoshimi"
+   ]
+  },
+  {
+   "name": "Sepiast-セピアスト",
+   "aliases": [
+    "Sepiast-セピアスト",
+    "Sepiast"
+   ]
+  },
+  {
+   "name": "シェリン・バーガンディ -Shellin Burgundy",
+   "aliases": [
+    "シェリン・バーガンディ -Shellin Burgundy",
+    "Shellin Burgundy"
+   ]
+  },
+  {
+   "name": "叢雲カゲツ",
+   "aliases": [
+    "叢雲カゲツ",
+    "Murakumo Kagetsu"
+   ]
+  },
+  {
+   "name": "VΔLZ",
+   "aliases": [
+    "VΔLZ"
+   ]
+  },
+  {
+   "name": "Uki Violeta",
+   "aliases": [
+    "Uki Violeta"
+   ]
+  },
+  {
+   "name": "Bonnivier Pranaja",
+   "aliases": [
+    "Bonnivier Pranaja"
+   ]
+  },
+  {
+   "name": "瀬戸 美夜子 - Miyako Seto",
+   "aliases": [
+    "瀬戸 美夜子 - Miyako Seto",
+    "Seto Miyako"
+   ]
+  },
+  {
+   "name": "Meloco Kyoran",
+   "aliases": [
+    "Meloco Kyoran"
+   ]
+  },
+  {
+   "name": "Rain Drops",
+   "aliases": [
+    "Rain Drops"
+   ]
+  },
+  {
+   "name": "七次元生徒会",
+   "aliases": [
+    "七次元生徒会",
+    "NANAJIGEN SEITOKAI!"
+   ]
+  },
+  {
+   "name": "Victoria Brightshield",
+   "aliases": [
+    "Victoria Brightshield"
+   ]
+  },
+  {
+   "name": "ジョー・力一 Joe Rikiichi",
+   "aliases": [
+    "ジョー・力一 Joe Rikiichi",
+    "Joe Rikiichi"
+   ]
+  },
+  {
+   "name": "城瀬いすみ",
+   "aliases": [
+    "城瀬いすみ",
+    "Shirose Isumi"
+   ]
+  },
+  {
+   "name": "アンジュ・カトリーナ - Ange Katrina",
+   "aliases": [
+    "アンジュ・カトリーナ - Ange Katrina",
+    "Ange Katrina"
+   ]
+  },
+  {
+   "name": "雪城眞尋",
+   "aliases": [
+    "雪城眞尋",
+    "Yukishiro Mahiro"
+   ]
+  },
+  {
+   "name": "신기루",
+   "aliases": [
+    "신기루",
+    "Kiru Shin",
+    "Shin Kiru"
+   ]
+  },
+  {
+   "name": "Zaion LanZa",
+   "aliases": [
+    "Zaion LanZa"
+   ]
+  },
+  {
+   "name": "倉持めると",
+   "aliases": [
+    "倉持めると",
+    "Kuramochi Meruto"
+   ]
+  },
+  {
+   "name": "五木左京",
+   "aliases": [
+    "五木左京",
+    "Itsuki Sakyo"
+   ]
+  },
+  {
+   "name": "Hyona Elatiora",
+   "aliases": [
+    "Hyona Elatiora"
+   ]
+  },
+  {
+   "name": "Elira Pendora",
+   "aliases": [
+    "Elira Pendora"
+   ]
+  },
+  {
+   "name": "ラトナ・プティ -Ratna Petit -所属",
+   "aliases": [
+    "ラトナ・プティ -Ratna Petit -所属",
+    "Ratna Petit"
+   ]
+  },
+  {
+   "name": "유루리",
+   "aliases": [
+    "유루리",
+    "Ruri Yu"
+   ]
+  },
+  {
+   "name": "Nagisa Arcinia",
+   "aliases": [
+    "Nagisa Arcinia"
+   ]
+  },
+  {
+   "name": "綺沙良",
+   "aliases": [
+    "綺沙良",
+    "Kisara"
+   ]
+  },
+  {
+   "name": "Mysta Rias",
+   "aliases": [
+    "Mysta Rias"
+   ]
+  },
+  {
+   "name": "茶冷Karon-VirtuaReal",
+   "aliases": [
+    "茶冷Karon-VirtuaReal",
+    "Karon"
+   ]
+  },
+  {
+   "name": "3SKM",
+   "aliases": [
+    "3SKM"
+   ]
+  },
+  {
+   "name": "蝸堂みかる",
+   "aliases": [
+    "蝸堂みかる",
+    "Kadou Mikaru"
+   ]
+  },
+  {
+   "name": "飛鳥ひな",
+   "aliases": [
+    "飛鳥ひな",
+    "Asuka Hina"
+   ]
+  },
+  {
+   "name": "ソフィア・ヴァレンタイン",
+   "aliases": [
+    "ソフィア・ヴァレンタイン",
+    "Sophia Valentine"
+   ]
+  },
+  {
+   "name": "ぷりん・らら・もーど",
+   "aliases": [
+    "ぷりん・らら・もーど",
+    "Purin･Lala･Mode"
+   ]
+  },
+  {
+   "name": "エクス・アルビオ -Ex Albio",
+   "aliases": [
+    "エクス・アルビオ -Ex Albio",
+    "Ex Albio"
+   ]
+  },
+  {
+   "name": "Ryoma Barrenwort",
+   "aliases": [
+    "Ryoma Barrenwort"
+   ]
+  },
+  {
+   "name": "한치호",
+   "aliases": [
+    "한치호",
+    "Chiho Han",
+    "Han Chiho"
+   ]
+  },
+  {
+   "name": "Etna Crimson",
+   "aliases": [
+    "Etna Crimson"
+   ]
+  },
+  {
+   "name": "신유야",
+   "aliases": [
+    "신유야",
+    "Yuya Shin",
+    "Shin Yuya"
+   ]
+  },
+  {
+   "name": "でびでび・でびる",
+   "aliases": [
+    "でびでび・でびる",
+    "Debidebi Debiru"
+   ]
+  },
+  {
+   "name": "EN",
+   "aliases": [
+    "EN"
+   ]
+  },
+  {
+   "name": "舞元啓介",
+   "aliases": [
+    "舞元啓介",
+    "Maimoto Keisuke"
+   ]
+  },
+  {
+   "name": "Azura Cecillia Ch.",
+   "aliases": [
+    "Azura Cecillia Ch.",
+    "Azura Cecillia"
+   ]
+  },
+  {
+   "name": "Vezalius Bandage",
+   "aliases": [
+    "Vezalius Bandage"
+   ]
+  },
+  {
+   "name": "阿梓Azusa",
+   "aliases": [
+    "阿梓Azusa",
+    "Azusa"
+   ]
+  },
+  {
+   "name": "珠乃井ナナ",
+   "aliases": [
+    "珠乃井ナナ",
+    "Tamanoi Nana"
+   ]
+  },
+  {
+   "name": "Nina Kosaka",
+   "aliases": [
+    "Nina Kosaka"
+   ]
+  },
+  {
+   "name": "天宮 こころ",
+   "aliases": [
+    "天宮 こころ",
+    "Amamya Ch.",
+    "Amamiya Kokoro"
+   ]
+  },
+  {
+   "name": "Riksa Dhirendra",
+   "aliases": [
+    "Riksa Dhirendra"
+   ]
+  },
+  {
+   "name": "社築",
+   "aliases": [
+    "社築",
+    "Yashiro Kizuku"
+   ]
+  },
+  {
+   "name": "西園チグサ",
+   "aliases": [
+    "西園チグサ",
+    "Nishizono Chigusa"
+   ]
+  },
+  {
+   "name": "Yu Q. Wilson",
+   "aliases": [
+    "Yu Q. Wilson"
+   ]
+  },
+  {
+   "name": "酒寄颯馬",
+   "aliases": [
+    "酒寄颯馬",
+    "Sakayori Soma"
+   ]
+  },
+  {
+   "name": "Selen Tatsuki Twitch VODs",
+   "aliases": [
+    "Selen Tatsuki Twitch VODs"
+   ]
+  },
+  {
+   "name": "名伽尾アズマ☀️",
+   "aliases": [
+    "名伽尾アズマ☀️",
+    "Nakao Azuma"
+   ]
+  },
+  {
+   "name": "Ren Zotto",
+   "aliases": [
+    "Ren Zotto"
+   ]
+  },
+  {
+   "name": "えま★おうがすと",
+   "aliases": [
+    "えま★おうがすと",
+    "Emma★August"
+   ]
+  },
+  {
+   "name": "夜見れな",
+   "aliases": [
+    "夜見れな",
+    "yorumi rena",
+    "Yorumi Rena"
+   ]
+  },
+  {
+   "name": "Ban Hada",
+   "aliases": [
+    "Ban Hada"
+   ]
+  },
+  {
+   "name": "山神 カルタ",
+   "aliases": [
+    "山神 カルタ",
+    "Karuta Yamagami",
+    "Yamagami Karuta"
+   ]
+  },
+  {
+   "name": "Zeal Ginjoka",
+   "aliases": [
+    "Zeal Ginjoka"
+   ]
+  },
+  {
+   "name": "勇気ちひろ",
+   "aliases": [
+    "勇気ちひろ",
+    "Yuuki Chihiro"
+   ]
+  },
+  {
+   "name": "周央 サンゴ",
+   "aliases": [
+    "周央 サンゴ",
+    "Suo Sango"
+   ]
+  },
+  {
+   "name": "《IzumoKasumi》Project channel",
+   "aliases": [
+    "《IzumoKasumi》Project channel",
+    "Izumo Kasumi"
+   ]
+  },
+  {
+   "name": "鏑木ろこ",
+   "aliases": [
+    "鏑木ろこ",
+    "Kaburaki Roco"
+   ]
+  },
+  {
+   "name": "ハリ",
+   "aliases": [
+    "ハリ",
+    "Ryu Hari"
+   ]
+  },
+  {
+   "name": "LOROU",
+   "aliases": [
+    "LOROU",
+    "Lorou"
+   ]
+  },
+  {
+   "name": "RhyZyGy",
+   "aliases": [
+    "RhyZyGy"
+   ]
+  },
+  {
+   "name": "黒井しば",
+   "aliases": [
+    "黒井しば",
+    "Kuroi Shiba"
+   ]
+  },
+  {
+   "name": "リーバース・ライアーズ",
+   "aliases": [
+    "リーバース・ライアーズ",
+    "Lie:verse Liars"
+   ]
+  },
+  {
+   "name": "艾因Eine",
+   "aliases": [
+    "艾因Eine",
+    "Eine"
+   ]
+  },
+  {
+   "name": "加賀美 ハヤト",
+   "aliases": [
+    "加賀美 ハヤト",
+    "Hayato Kagami",
+    "Kagami Hayato"
+   ]
+  },
+  {
+   "name": "宇志海いちご",
+   "aliases": [
+    "宇志海いちご",
+    "Ushimi Ichigo"
+   ]
+  },
+  {
+   "name": "채아라",
+   "aliases": [
+    "채아라",
+    "Ara Chae",
+    "Chae Ara"
+   ]
+  },
+  {
+   "name": "ぽっぷん・パーラー",
+   "aliases": [
+    "ぽっぷん・パーラー",
+    "Poppun Parlor"
+   ]
+  },
+  {
+   "name": "イブラヒム",
+   "aliases": [
+    "イブラヒム",
+    "Ibrahim"
+   ]
+  },
+  {
+   "name": "Derem Kado",
+   "aliases": [
+    "Derem Kado"
+   ]
+  },
+  {
+   "name": "Aia Amare",
+   "aliases": [
+    "Aia Amare"
+   ]
+  },
+  {
+   "name": "立伝都々",
+   "aliases": [
+    "立伝都々",
+    "Tachitsute Toto"
+   ]
+  },
+  {
+   "name": "VirtuaReal",
+   "aliases": [
+    "VirtuaReal"
+   ]
+  },
+  {
+   "name": "VOLTACTION",
+   "aliases": [
+    "VOLTACTION"
+   ]
+  },
+  {
+   "name": "相羽ういは〖Aiba Uiha〗所属",
+   "aliases": [
+    "相羽ういは〖Aiba Uiha〗所属",
+    "Aiba Uiha"
+   ]
+  },
+  {
+   "name": "闇夜乃モルル",
+   "aliases": [
+    "闇夜乃モルル",
+    "Moruru Yamiyono",
+    "Yamiyono Moruru"
+   ]
+  },
+  {
+   "name": "三枝明那",
+   "aliases": [
+    "三枝明那",
+    "Saegusa Akina"
+   ]
+  },
+  {
+   "name": "ジユ",
+   "aliases": [
+    "ジユ",
+    "Jiyu",
+    "Oh Jiyu"
+   ]
+  },
+  {
+   "name": "甲斐田 晴",
+   "aliases": [
+    "甲斐田 晴",
+    "Kaida Haru"
+   ]
+  },
+  {
+   "name": "町田ちま",
+   "aliases": [
+    "町田ちま",
+    "Machita Chima"
+   ]
+  },
+  {
+   "name": "Ver Vermillion",
+   "aliases": [
+    "Ver Vermillion"
+   ]
+  },
+  {
+   "name": "篠宮ゆの",
+   "aliases": [
+    "篠宮ゆの",
+    "Shinomiya Yuno"
+   ]
+  },
+  {
+   "name": "奈羅花 - Naraka",
+   "aliases": [
+    "奈羅花 - Naraka",
+    "Naraka"
+   ]
+  },
+  {
+   "name": "Xia Ekavira",
+   "aliases": [
+    "Xia Ekavira"
+   ]
+  },
+  {
+   "name": "リュールとロビュスト -Facteur Twins",
+   "aliases": [
+    "リュールとロビュスト -Facteur Twins",
+    "Lueur & Robuste Facteur"
+   ]
+  },
+  {
+   "name": "Miyu Ottavia",
+   "aliases": [
+    "Miyu Ottavia"
+   ]
+  },
+  {
+   "name": "成瀬 鳴",
+   "aliases": [
+    "成瀬 鳴",
+    "Naruse Naru"
+   ]
+  },
+  {
+   "name": "Nara Haramaung",
+   "aliases": [
+    "Nara Haramaung"
+   ]
+  },
+  {
+   "name": "笹木咲",
+   "aliases": [
+    "笹木咲",
+    "Sasaki Saku"
+   ]
+  },
+  {
+   "name": "でび縺」縺。縺ッ豁サ縺ォ縺セ縺励",
+   "aliases": [
+    "でび縺」縺。縺ッ豁サ縺ォ縺セ縺励",
+    "Debidebi Debiru 2nd"
+   ]
+  },
+  {
+   "name": "久遠千歳",
+   "aliases": [
+    "Kudou_chitose",
+    "久遠千歳",
+    "Kudou Chitose"
+   ]
+  },
+  {
+   "name": "Pomu Rainpuff",
+   "aliases": [
+    "Pomu Rainpuff"
+   ]
+  },
+  {
+   "name": "プティ ASMR保管庫",
+   "aliases": [
+    "プティ ASMR保管庫",
+    "Ratna Petit ASMR"
+   ]
+  },
+  {
+   "name": "Hana Macchia Ch.",
+   "aliases": [
+    "Hana Macchia Ch.",
+    "Hana Macchia"
+   ]
+  },
+  {
+   "name": "渚トラウト",
+   "aliases": [
+    "渚トラウト",
+    "Nagisa Trout"
+   ]
+  },
+  {
+   "name": "エリー・コニファー",
+   "aliases": [
+    "エリー・コニファー",
+    "Eli Conifer"
+   ]
+  },
+  {
+   "name": "鈴谷アキの陽だまりの庭",
+   "aliases": [
+    "鈴谷アキの陽だまりの庭",
+    "Suzuya Aki"
+   ]
+  },
+  {
+   "name": "가온 ガオン GAON",
+   "aliases": [
+    "가온 ガオン GAON",
+    "Gaon"
+   ]
+  },
+  {
+   "name": "竜胆 尊",
+   "aliases": [
+    "竜胆 尊",
+    "Rindou Mikoto"
+   ]
+  },
+  {
+   "name": "Vantacrow Bringer",
+   "aliases": [
+    "Vantacrow Bringer"
+   ]
+  },
+  {
+   "name": "Aster Arcadia",
+   "aliases": [
+    "Aster Arcadia"
+   ]
+  },
+  {
+   "name": "Alban Knox",
+   "aliases": [
+    "Alban Knox"
+   ]
+  },
+  {
+   "name": "海夜叉神",
+   "aliases": [
+    "海夜叉神",
+    "黄泉波咲夜",
+    "Umiyashano Kami"
+   ]
+  },
+  {
+   "name": "オリバー・エバンス",
+   "aliases": [
+    "オリバー・エバンス",
+    "Oliver Evans"
+   ]
+  },
+  {
+   "name": "月見しずく",
+   "aliases": [
+    "月見しずく",
+    "Tsukimi Shizuku"
+   ]
+  },
+  {
+   "name": "緋八マナ",
+   "aliases": [
+    "緋八マナ",
+    "Hibachi Mana"
+   ]
+  },
+  {
+   "name": "Klara Charmwood",
+   "aliases": [
+    "Klara Charmwood"
+   ]
+  },
+  {
+   "name": "Freodore",
+   "aliases": [
+    "Freodore"
+   ]
+  },
+  {
+   "name": "Enna Alouette",
+   "aliases": [
+    "Enna Alouette"
+   ]
+  },
+  {
+   "name": "来栖 夏芽-kurusu natsume",
+   "aliases": [
+    "来栖 夏芽-kurusu natsume",
+    "Kurusu Natsume"
+   ]
+  },
+  {
+   "name": "솔이솔이",
+   "aliases": [
+    "솔이솔이",
+    "Moarin"
+   ]
+  },
+  {
+   "name": "ハユン",
+   "aliases": [
+    "ハユン",
+    "HaYun",
+    "Ha Yun"
+   ]
+  },
+  {
+   "name": "レイン・パターソン",
+   "aliases": [
+    "レイン・パターソン",
+    "Lain Paterson"
+   ]
+  },
+  {
+   "name": "北小路ヒスイ",
+   "aliases": [
+    "北小路ヒスイ",
+    "Kitakoji Hisui"
+   ]
+  },
+  {
+   "name": "Amicia Michella",
+   "aliases": [
+    "Amicia Michella"
+   ]
+  },
+  {
+   "name": "十河ののは",
+   "aliases": [
+    "十河ののは",
+    "Togawa Nonoha"
+   ]
+  },
+  {
+   "name": "轟京子",
+   "aliases": [
+    "轟京子",
+    "kyoko todoroki",
+    "Todoroki Kyoko"
+   ]
+  },
+  {
+   "name": "雨森小夜",
+   "aliases": [
+    "雨森小夜",
+    "Amemori Sayo"
+   ]
+  },
+  {
+   "name": "鈴木勝",
+   "aliases": [
+    "鈴木勝",
+    "Suzuki Masaru"
+   ]
+  },
+  {
+   "name": "Suzuka Ch.鈴風スズカ",
+   "aliases": [
+    "Suzuka Ch.鈴風スズカ",
+    "Suzuka"
+   ]
+  },
+  {
+   "name": "Kyo Kaneko",
+   "aliases": [
+    "Kyo Kaneko"
+   ]
+  },
+  {
+   "name": "Yugo Asuma",
+   "aliases": [
+    "Yugo Asuma"
+   ]
+  },
+  {
+   "name": "舒三妈Susam",
+   "aliases": [
+    "舒三妈Susam",
+    "Susam"
+   ]
+  },
+  {
+   "name": "Kuzuha",
+   "aliases": [
+    "Kuzuha"
+   ]
+  },
+  {
+   "name": "花畑チャイカ",
+   "aliases": [
+    "花畑チャイカ",
+    "Hanabatake Chaika"
+   ]
+  },
+  {
+   "name": "樋口楓",
+   "aliases": [
+    "樋口楓",
+    "Higuchi Kaede"
+   ]
+  },
+  {
+   "name": "이시우",
+   "aliases": [
+    "이시우",
+    "Siu Lee",
+    "Lee Siu"
+   ]
+  },
+  {
+   "name": "Kanae",
+   "aliases": [
+    "Kanae"
+   ]
+  },
+  {
+   "name": "니지산지",
+   "aliases": [
+    "니지산지",
+    "KR"
+   ]
+  },
+  {
+   "name": "小野町春香 ASMR",
+   "aliases": [
+    "小野町春香 ASMR",
+    "Onomachi Haruka ASMR"
+   ]
+  },
+  {
+   "name": "レヨン",
+   "aliases": [
+    "レヨン",
+    "Rayon"
+   ]
+  },
+  {
+   "name": "ましろ",
+   "aliases": [
+    "ましろ",
+    "Mashiro"
+   ]
+  },
+  {
+   "name": "♥️♠️物述有栖♦️♣️",
+   "aliases": [
+    "♥️♠️物述有栖♦️♣️",
+    "Mononobe Alice"
+   ]
+  },
+  {
+   "name": "緑仙",
+   "aliases": [
+    "緑仙",
+    "Ryushen"
+   ]
+  },
+  {
+   "name": "今宵、××と夢を見る。",
+   "aliases": [
+    "今宵、××と夢を見る。",
+    "Yoiyume"
+   ]
+  },
+  {
+   "name": "アキくんちゃんネル",
+   "aliases": [
+    "アキくんちゃんネル",
+    "Suzuya Aki (Old)"
+   ]
+  },
+  {
+   "name": "春崎エアル",
+   "aliases": [
+    "春崎エアル",
+    "Harusaki Air"
+   ]
+  },
+  {
+   "name": "尤格Yog",
+   "aliases": [
+    "尤格Yog",
+    "Yog"
+   ]
+  },
+  {
+   "name": "七瀬 すず菜",
+   "aliases": [
+    "七瀬 すず菜",
+    "Nanase Suzuna"
+   ]
+  },
+  {
+   "name": "Luxiem",
+   "aliases": [
+    "Luxiem"
+   ]
+  },
+  {
+   "name": "海妹四葉",
+   "aliases": [
+    "海妹四葉",
+    "Umise Yotsuha"
+   ]
+  },
+  {
+   "name": "夢追翔のJUKE BOX",
+   "aliases": [
+    "夢追翔のJUKE BOX",
+    "Yumeoi Kakeru"
+   ]
+  },
+  {
+   "name": "緑仙の遊び場",
+   "aliases": [
+    "緑仙の遊び場",
+    "Ryushen (Gaming)"
+   ]
+  },
+  {
+   "name": "石神のぞみ",
+   "aliases": [
+    "石神のぞみ",
+    "Ishigami Nozomi"
+   ]
+  },
+  {
+   "name": "レヴィ・エリファ-Levi Elipha",
+   "aliases": [
+    "レヴィ・エリファ-Levi Elipha",
+    "Levi Elipha"
+   ]
+  },
+  {
+   "name": "Kazaki Ch. ‐ 森中花咲 ‐",
+   "aliases": [
+    "Kazaki Ch. ‐ 森中花咲 ‐",
+    "Morinaka Kazaki"
+   ]
+  },
+  {
+   "name": "2時から3時のしぇあはうす",
+   "aliases": [
+    "2時から3時のしぇあはうす",
+    "2:00–3:00 share house"
+   ]
+  },
+  {
+   "name": "ニュイ・ソシエール",
+   "aliases": [
+    "ニュイ・ソシエール",
+    "Nui Sociere"
+   ]
+  },
+  {
+   "name": "BY THE BEAT",
+   "aliases": [
+    "BY THE BEAT"
+   ]
+  },
+  {
+   "name": "フレン・E・ルスタリオ",
+   "aliases": [
+    "フレン・E・ルスタリオ",
+    "Furen E Lustario"
+   ]
+  },
+  {
+   "name": "語部紡",
+   "aliases": [
+    "語部紡",
+    "Kataribe Tsumugu"
+   ]
+  },
+  {
+   "name": "Twisty Amanozako",
+   "aliases": [
+    "Twisty Amanozako"
+   ]
+  },
+  {
+   "name": "Finana Ryugu",
+   "aliases": [
+    "Finana Ryugu"
+   ]
+  },
+  {
+   "name": "小清水 透",
+   "aliases": [
+    "小清水 透",
+    "Koshimizu Toru"
+   ]
+  },
+  {
+   "name": "五十嵐梨花",
+   "aliases": [
+    "五十嵐梨花",
+    "Igarashi Rika"
+   ]
+  },
+  {
+   "name": "Suha",
+   "aliases": [
+    "Suha",
+    "Min Suha"
+   ]
+  },
+  {
+   "name": "Sonny Brisko",
+   "aliases": [
+    "Sonny Brisko"
+   ]
+  },
+  {
+   "name": "白雪 巴",
+   "aliases": [
+    "白雪 巴",
+    "Shirayuki Tomoe"
+   ]
+  },
+  {
+   "name": "遠北千南",
+   "aliases": [
+    "遠北千南",
+    "Achikita Chinami"
+   ]
+  },
+  {
+   "name": "Gilzaren III Season 2",
+   "aliases": [
+    "Gilzaren III Season 2",
+    "Gilzaren III"
+   ]
+  },
+  {
+   "name": "剣持刀也",
+   "aliases": [
+    "剣持刀也",
+    "Kenmochi Toya"
+   ]
+  },
+  {
+   "name": "Selen Tatsuki",
+   "aliases": [
+    "Selen Tatsuki"
+   ]
+  },
+  {
+   "name": "鷹宮リオン",
+   "aliases": [
+    "鷹宮リオン",
+    "Rion Takamiya",
+    "Takamiya Rion"
+   ]
+  },
+  {
+   "name": "童田明治-わらべだめいじー",
+   "aliases": [
+    "童田明治-わらべだめいじー",
+    "Warabeda Meiji"
+   ]
+  },
+  {
+   "name": "Idios",
+   "aliases": [
+    "Idios"
+   ]
+  },
+  {
+   "name": "《所属の女神》モイラ",
+   "aliases": [
+    "《所属の女神》モイラ",
+    "Moira"
+   ]
+  },
+  {
+   "name": "诺莺Nox",
+   "aliases": [
+    "诺莺Nox",
+    "Nox"
+   ]
+  },
+  {
+   "name": "矢車りね",
+   "aliases": [
+    "矢車りね",
+    "Rine Yaguruma",
+    "Yaguruma Rine"
+   ]
+  },
+  {
+   "name": "Maria Marionette",
+   "aliases": [
+    "Maria Marionette"
+   ]
+  },
+  {
+   "name": "メリッサ・キンレンカ",
+   "aliases": [
+    "メリッサ・キンレンカ",
+    "Melissa Kinrenka"
+   ]
+  },
+  {
+   "name": "ろふまお",
+   "aliases": [
+    "ROF-MAO",
+    "ろふまお"
+   ]
+  },
+  {
+   "name": "御子神琴音",
+   "aliases": [
+    "御子神琴音",
+    "Mikogami Kotone"
+   ]
+  },
+  {
+   "name": "雲母たまこ",
+   "aliases": [
+    "雲母たまこ",
+    "Kirara Tamako"
+   ]
+  },
+  {
+   "name": "Oriensオリエンス",
+   "aliases": [
+    "Oriensオリエンス",
+    "Oriens"
+   ]
+  },
+  {
+   "name": "鈴鹿詩子 Utako Suzuka",
+   "aliases": [
+    "鈴鹿詩子 Utako Suzuka",
+    "Suzuka Utako"
+   ]
+  },
+  {
+   "name": "御伽原 江良",
+   "aliases": [
+    "御伽原 江良",
+    "Otogibara Era"
+   ]
+  },
+  {
+   "name": "Kunai Nakasato",
+   "aliases": [
+    "Kunai Nakasato"
+   ]
+  },
+  {
+   "name": "フミ",
+   "aliases": [
+    "フミ",
+    "Fumi"
+   ]
+  },
+  {
+   "name": "獅子堂 あかり",
+   "aliases": [
+    "獅子堂 あかり",
+    "Shishido Akari"
+   ]
+  },
+  {
+   "name": "桃星Tocci",
+   "aliases": [
+    "桃星Tocci",
+    "Tocci"
+   ]
+  },
+  {
+   "name": "安堂いなり channel",
+   "aliases": [
+    "安堂いなり channel",
+    "Andou Inari"
+   ]
+  },
+  {
+   "name": "神田笑一",
+   "aliases": [
+    "神田笑一",
+    "Kanda Shoichi"
+   ]
+  },
+  {
+   "name": "ナ セラ",
+   "aliases": [
+    "ナ セラ",
+    "Na Sera"
+   ]
+  },
+  {
+   "name": "戌亥とこ -Inui Toko",
+   "aliases": [
+    "戌亥とこ -Inui Toko",
+    "Inui Toko"
+   ]
+  },
+  {
+   "name": "神永タイガ",
+   "aliases": [
+    "神永タイガ",
+    "Kaminaga Taiga"
+   ]
+  },
+  {
+   "name": "伏見ガク",
+   "aliases": [
+    "伏見ガク",
+    "Fushimi Gaku"
+   ]
+  },
+  {
+   "name": "長尾 景",
+   "aliases": [
+    "長尾 景",
+    "Nagao Kei"
+   ]
+  },
+  {
+   "name": "Nornis",
+   "aliases": [
+    "Nornis"
+   ]
+  },
+  {
+   "name": "佐伯イッテツ",
+   "aliases": [
+    "佐伯イッテツ",
+    "Saiki Ittetsu"
+   ]
+  },
+  {
+   "name": "Doppio Dropscythe",
+   "aliases": [
+    "Doppio Dropscythe"
+   ]
+  },
+  {
+   "name": "いずれ菖蒲か杜若",
+   "aliases": [
+    "いずれ菖蒲か杜若",
+    "AYAKAKI"
+   ]
+  },
+  {
+   "name": "梢桃音",
+   "aliases": [
+    "梢桃音",
+    "Kozue Mone"
+   ]
+  },
+  {
+   "name": "える",
+   "aliases": [
+    "える",
+    "Elu",
+    "Elu the Elf"
+   ]
+  },
+  {
+   "name": "송미아",
+   "aliases": [
+    "송미아",
+    "Song Mia"
+   ]
+  },
+  {
+   "name": "Layla Alstroemeria",
+   "aliases": [
+    "Layla Alstroemeria"
+   ]
+  },
+  {
+   "name": "榊ネス",
+   "aliases": [
+    "榊ネス",
+    "Sakaki Ness"
+   ]
+  },
+  {
+   "name": "リゼ・ヘルエスタ -Lize Helesta",
+   "aliases": [
+    "リゼ・ヘルエスタ -Lize Helesta",
+    "Lize Helesta"
+   ]
+  },
+  {
+   "name": "Taka Radjiman",
+   "aliases": [
+    "Taka Radjiman"
+   ]
+  },
+  {
+   "name": "ChroNoiR",
+   "aliases": [
+    "ChroNoiR"
+   ]
+  },
+  {
+   "name": "伊波ライ",
+   "aliases": [
+    "伊波ライ",
+    "Inami Rai"
+   ]
+  },
+  {
+   "name": "鬼間Kima",
+   "aliases": [
+    "鬼間Kima",
+    "Kima"
+   ]
+  },
+  {
+   "name": "九里詠太",
+   "aliases": [
+    "九里詠太",
+    "Kuri Eita"
+   ]
+  },
+  {
+   "name": "Kaen vtuber",
+   "aliases": [
+    "Kaen vtuber",
+    "Kaen"
+   ]
+  },
+  {
+   "name": "山田龍一郎",
+   "aliases": [
+    "山田龍一郎",
+    "Yamada Ryuichiro"
+   ]
+  },
+  {
+   "name": "あるてぃめっとくりえいたーず",
+   "aliases": [
+    "あるてぃめっとくりえいたーず",
+    "Ultimate Creators"
+   ]
+  },
+  {
+   "name": "위피",
+   "aliases": [
+    "위피",
+    "Wiffy"
+   ]
+  },
+  {
+   "name": "ルンルン",
+   "aliases": [
+    "ルンルン",
+    "Lunlun"
+   ]
+  },
+  {
+   "name": "司賀りこ",
+   "aliases": [
+    "司賀りこ",
+    "Shiga Riko"
+   ]
+  },
+  {
+   "name": "Speciale",
+   "aliases": [
+    "Speciale"
+   ]
+  },
+  {
+   "name": "Hex Haywire",
+   "aliases": [
+    "Hex Haywire"
+   ]
+  }
+ ]
+}
