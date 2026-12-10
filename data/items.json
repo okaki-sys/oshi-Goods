@@ -5141,5 +5141,58 @@
    "ANYCOLOR株式会社は、2017年5月2日に設立されたエンターテイメント系スタートアップです。私達は「エンタメ経済圏」が加速する新時代の切り込み役として、世界の人々の日常に魔法をかけていきます。"
   ],
   "kind": "販売"
+ },
+ "https://prtimes.jp/main/html/rd/p/000001702.000030865.html": {
+  "id": "https://prtimes.jp/main/html/rd/p/000001702.000030865.html",
+  "title": "にじさんじから「Standard Goods Vol.10」グッズが登場！2026年12月11日(金)17時から販売開始！",
+  "url": "https://prtimes.jp/main/html/rd/p/000001702.000030865.html",
+  "published": "2026-12-10",
+  "fetched": "2026-12-11 07:31",
+  "livers": [
+   "ドーラ",
+   "花畑チャイカ",
+   "社築",
+   "緑仙",
+   "白砂あやね",
+   "水面まどか"
+  ],
+  "start": "2026-12-11T17:00",
+  "end": null,
+  "event_start": null,
+  "event_end": null,
+  "ship": "2026年12月中旬以降",
+  "store_url": "https://shop.nijisanji.jp/TAG_1314",
+  "date_lines": [
+   "2026年12月11日(金)17時から「Standard Goods Vol.10」グッズの販売を開始！",
+   "「Standard Goods Vol.10」グッズは、にじさんじオフィシャルストア(https://shop.nijisanji.jp)にて2026年12月11日(金)17時から販売を開始いたします。",
+   "・販売開始日時：2026年12月11日(金)17時～",
+   "ANYCOLOR株式会社は、2017年5月2日に設立されたエンターテイメント系スタートアップです。私達は「エンタメ経済圏」が加速する新時代の切り込み役として、世界の人々の日常に魔法をかけていきます。"
+  ],
+  "kind": "販売"
+ },
+ "https://prtimes.jp/main/html/rd/p/000001704.000030865.html": {
+  "id": "https://prtimes.jp/main/html/rd/p/000001704.000030865.html",
+  "title": "「ChroNoiR 2nd Live \"Twin King's Gambit\"」グッズをにじさんじオフィシャルストアにて2026年12月11日(金)19時から事前販売開始！",
+  "url": "https://prtimes.jp/main/html/rd/p/000001704.000030865.html",
+  "published": "2026-12-10",
+  "fetched": "2026-12-11 07:31",
+  "livers": [
+   "ChroNoiR",
+   "Kanae",
+   "Kuzuha"
+  ],
+  "start": "2026-12-11T19:00",
+  "end": null,
+  "event_start": null,
+  "event_end": null,
+  "ship": "2027年4月中旬以降",
+  "store_url": "https://shop.nijisanji.jp/TAG_1034",
+  "date_lines": [
+   "2026年12月11日(金)19時から「ChroNoiR 2nd Live \"Twin King's Gambit\"」グッズの事前販売を開始！",
+   "・事前受注販売開始日時：2026年12月11日(金)19:00～",
+   "■開催日時：2027年5月15日(土) OPEN16:30 / START18:00",
+   "ANYCOLOR株式会社は、2017年5月2日に設立されたエンターテイメント系スタートアップです。私達は「エンタメ経済圏」が加速する新時代の切り込み役として、世界の人々の日常に魔法をかけていきます。"
+  ],
+  "kind": "受注"
  }
 }
